@@ -373,18 +373,19 @@
     }
 }
 
-
+.fle{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
 /* Login box */
 .login {
     width: 420px;
     animation: slideFade 0.8s ease forwards;
     animation: slide 4s ease-in-out infinite;
-    z-index: 1000;
     position: absolute;
-    top: 10%;
-    left: 35%;
-    transform: translate(-50%, -50%);
+    top: 20%;
     display: none;
     transition: all 1s;
 }
@@ -410,7 +411,7 @@ form h2 {
 /* Input wrapper */
 .input-group {
     width: 100%;
-    /* position: relative; */
+    position: relative;
     margin-bottom: 25px;
 }
 
@@ -487,8 +488,6 @@ form button:hover {
     position: fixed;
     z-index: 1000;
     top: 10%;
-    left: 50%;
-    transform: translate(-50%, -50%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -673,5 +672,10 @@ form button:hover {
 
     .product-card {
         flex: 1 1 200px;
+    }
+}
+@media (max-width: 400px) {
+    .login{
+        width: 340px;
     }
 }
