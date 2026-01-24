@@ -380,9 +380,11 @@
     width: 420px;
     animation: slideFade 0.8s ease forwards;
     animation: slide 4s ease-in-out infinite;
+    z-index: 1000;
     position: absolute;
-    top: 50px;
-    left: 420px;
+    top: 10%;
+    left: 35%;
+    transform: translate(-50%, -50%);
     display: none;
     transition: all 1s;
 }
@@ -408,7 +410,7 @@ form h2 {
 /* Input wrapper */
 .input-group {
     width: 100%;
-    position: relative;
+    /* position: relative; */
     margin-bottom: 25px;
 }
 
@@ -486,7 +488,7 @@ form button:hover {
     z-index: 1000;
     top: 10%;
     left: 50%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%, -50%);
     display: flex;
     justify-content: center;
     align-items: center;
