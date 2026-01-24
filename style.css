@@ -485,7 +485,7 @@ form button:hover {
     position: fixed;
     z-index: 1000;
     top: 10%;
-    left: 50%;
+    left: 40%;
     display: flex;
     justify-content: center;
     align-items: center;
