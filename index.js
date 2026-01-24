@@ -57,8 +57,21 @@ window.addEventListener("click", (e) => {
 // images change functionality
 let images = ["./img/pngtree-laptop-with-colorful-screen-isolated-on-transperent-background-png-image_11745219-removebg-preview.png", "img/R-removebg-preview-removebg-preview.png"]
 let image = document.querySelector(".hero-image img")
+let imgindex = 0
 setInterval(() => {
-    image.src = images[Math.round(Math.random())]
+    if (imgindex < images.length) {
+        image.src = images[imgindex++]
+        changepopupinformation("✅ image changed sucessfully");
+        popup.style.display = "block"
+        setTimeout(() => {
+            popup.style.display = "none"
+            console.log("hogaya")
+        }, 2000);
+    }
+    else {
+        imgindex = 0
+    }
+
 }, 15000);
 let h1 = document.querySelector(".hero-text h1");
 let h1Text = ["Find Your Perfect Laptop", "Gaming Laptop...", "Ultrabook...", "Workstation..."]
@@ -76,3 +89,74 @@ setInterval(() => {
         h1.textContent = ""
     }
 }, 150);
+
+
+
+let atags = document.querySelectorAll(".hero-buttons a");
+let hero = document.querySelector(".hero-buttons")
+let login = document.querySelector(".login");
+let signin = document.querySelector("#signin")
+let inputsecond = document.querySelector(".input-group input")
+let label1 = document.querySelector(".input-group label span")
+let inputpass = document.querySelector(".group input")
+let label2 = document.querySelector(".group label span")
+let popup = document.querySelector(".popup")
+atags.forEach(item => {
+
+    item.addEventListener("click", () => {
+        login.style.display = "block";
+    })
+})
+window.addEventListener("click", (e) => {
+    if ((!login.contains(e.target)) && (!hero.contains(e.target))) {
+        login.style.display = "none";
+    }
+})
+
+signin.addEventListener("click", (e) => {
+    e.preventDefault()
+    if (inputsecond.value && inputpass.value) {
+        login.style.display = "none";
+        changepopupinformation("✅ Login Successful", "You have logged in successfully.");
+        popup.style.display = "block"
+    }
+    else {
+        if (!inputsecond.value && !inputpass.value) {
+            label1.style.display = "inline"
+            label2.style.display = "inline"
+        }
+        else if (!inputpass.value) {
+            label1.style.display = "none"
+            label2.style.display = "inline"
+        }
+        else {
+            label2.style.display = "none"
+            label1.style.display = "inline"
+        }
+
+    }
+    setTimeout(() => {
+        popup.style.display = "none";
+    }, 2000);
+})
+
+function changepopupinformation(info1 = "", info2 = "") {
+    let h3 = document.querySelector(".popup .popup-box h3")
+    let p = document.querySelector(".popup .popup-box p")
+    console.log(info1, info2)
+    h3.textContent = `${info1}`
+    p.textContent = `${info2}`
+}
+let buttonscard = document.querySelectorAll(".product-card button");
+let spanbox = document.querySelector(".cart-count")
+let spancount = 0;
+buttonscard.forEach(item => {
+    item.addEventListener("click", () => {
+        spanbox.textContent = ++spancount;
+        changepopupinformation("✅ Add to Cart successfully.");
+        popup.style.display="block";
+        setTimeout(() => {
+            popup.style.display="none"
+        }, 2000);
+    })
+})
