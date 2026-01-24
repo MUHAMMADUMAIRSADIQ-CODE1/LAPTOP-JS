@@ -164,12 +164,12 @@ buttonscard.forEach(item => {
 const faqItems = document.querySelectorAll(".faq-item");
 
 faqItems.forEach(item => {
-    // console.log(item)
+
     item.querySelector(".faq-question").addEventListener("click", () => {
-        console.log(item)
-        faqItems.forEach(i => {
-            console.log(i)
-            if (i !== item) i.classList.remove("active");
+
+        faqItems.forEach(all => {
+
+            if (all !== item) all.classList.remove("active");
         });
 
         item.classList.toggle("active");
