@@ -8,6 +8,11 @@
 .header {
     background: linear-gradient(90deg, #0f172a, #020617);
     color: #fff;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    z-index: 100;
 }
 
 .navbar {
@@ -169,9 +174,10 @@
 
 .hero {
     display: flex;
+    /* height: 100vh; */
     align-items: center;
     justify-content: space-between;
-    padding: 80px 8%;
+    padding: 150px 8%;
     gap: 50px;
     background-color: #f5f5f5;
     min-height: 80vh;
