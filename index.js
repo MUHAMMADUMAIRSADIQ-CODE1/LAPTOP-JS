@@ -154,9 +154,24 @@ buttonscard.forEach(item => {
     item.addEventListener("click", () => {
         spanbox.textContent = ++spancount;
         changepopupinformation("✅ Add to Cart successfully.");
-        popup.style.display="block";
+        popup.style.display = "block";
         setTimeout(() => {
-            popup.style.display="none"
+            popup.style.display = "none"
         }, 2000);
     })
 })
+
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach(item => {
+    // console.log(item)
+    item.querySelector(".faq-question").addEventListener("click", () => {
+        console.log(item)
+        faqItems.forEach(i => {
+            console.log(i)
+            if (i !== item) i.classList.remove("active");
+        });
+
+        item.classList.toggle("active");
+    });
+});
