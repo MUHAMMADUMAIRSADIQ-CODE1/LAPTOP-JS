@@ -665,7 +665,10 @@ form button:hover {
     .products {
         padding: 60px 10px;
     }
-
+.hero-buttons{
+    display: flex;
+    justify-content: center;
+}
     .products .section-title {
         font-size: 2rem;
     }
